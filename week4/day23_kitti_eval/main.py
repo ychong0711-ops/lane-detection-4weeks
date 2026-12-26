@@ -17,14 +17,15 @@ def create_synthetic_gt(w=640, h=480):
     return gt
 
 
-def create_synthetic_pred(gt, noise_ratio=0.1):
-    """정답에 노이즈를 더한 예측 마스크"""
+def create_synthetic_pred(gt, fn_ratio=0.1, fp_ratio=0.01):
+    """정답에 노이즈를 더한 예측 마스크 (FN/FP 비율 분리)"""
     pred = gt.copy()
-    # 누락: 정답 픽셀 일부 제거
-    mask = np.random.rand(*gt.shape) < noise_ratio
-    pred[(gt == 255) & mask] = 0
-    # 오검출: 배경 픽셀 일부 추가
-    pred[(gt == 0) & mask] = 255
+    # 누락(FN): 정답 픽셀 일부 제거
+    fn_mask = np.random.rand(*gt.shape) < fn_ratio
+    pred[(gt == 255) & fn_mask] = 0
+    # 오검출(FP): 배경 픽셀 일부만 추가 (배경이 넓어 FP 비율을 낮게 설정)
+    fp_mask = np.random.rand(*gt.shape) < fp_ratio
+    pred[(gt == 0) & fp_mask] = 255
     return pred
 
 
@@ -55,7 +56,7 @@ if __name__ == "__main__":
 
     np.random.seed(42)
     gt = create_synthetic_gt()
-    pred = create_synthetic_pred(gt, noise_ratio=0.1)
+    pred = create_synthetic_pred(gt, fn_ratio=0.1, fp_ratio=0.01)
 
     precision, recall, f1 = evaluate(gt, pred)
     print(f"📊 합성 데이터 평가 결과:")

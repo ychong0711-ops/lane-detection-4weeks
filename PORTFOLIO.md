@@ -13,12 +13,19 @@ OpenCV 기반 고전적 컴퓨터 비전 파이프라인과 Kalman Filter를 결
 - **평가**: Precision / Recall / F1, KITTI 벤치마크
 - **배포**: Docker, docker-compose
 
-## 📊 결과 (목표 지표)
-| Method | Precision | Recall | FPS (CPU) |
-|--------|-----------|--------|-----------|
-| Color Only | 0.72 | 0.68 | 45 |
-| Edge + Hough | 0.65 | 0.74 | 32 |
-| **Fused + Kalman** | **0.89** | **0.85** | **28** |
+## 📊 결과 (실측)
+**픽셀 단위(합성 GT, `week4/day23_kitti_eval`, seed=42, FN=10%/FP=1%)**: Precision 0.6972 / Recall 0.8999 / F1 0.7857
+
+**강건성(실행 측정, 640x480, 120프레임/시나리오)**
+| Scenario | Detection-only MAE (px) | Kalman+gating MAE (px) | P95 (det/kalman) | Detection rate | Rejected outliers |
+|---|---:|---:|---:|---:|---:|
+| clean | 14.36 | 14.43 | 28.60 / 27.32 | 100.00% | 0 |
+| noise | 25.18 | 24.13 | 54.28 / 44.28 | 100.00% | 0 |
+| shadow | 6.98 | 7.02 | 9.74 / 8.40 | 100.00% | 0 |
+| occlusion | 12.30 | 14.05 | 27.57 / 31.46 | 69.17% | 0 |
+| outliers | 21.17 | 14.28 | 85.22 / 26.68 | 100.00% | 12 |
+
+> 실측 기반(합성 데이터). 실제 KITTI/실도로 평가는 데이터 확보 후 확장 필요.
 
 ## 🏃 실행
 ```bash
@@ -26,19 +33,11 @@ pip install -r requirements.txt
 cd week2/day13_lane_pipeline && python main.py
 ```
 
-## 📊 KITTI 벤치마크 평가 결과 (합성 데이터 기준)
- 실제 KITTI 데이터셋이 아닌 합성 GT(Ground Truth)로 자동 검증한 결과입니다. 실제 KITTI 다운로드 후 교체 권장.
+## 📊 KITTI/실데이터 평가 상태
+- 실제 KITTI Road/Lane 데이터셋 평가는 **미실행** (데이터 미포함).
+- 대체로 `week4/day23_kitti_eval/main.py`에서 합성 GT 기반 픽셀 평가를 실측함: Precision 0.6972 / Recall 0.8999 / F1 0.7857 (seed=42, FN=10%, FP=1%).
+- 실제 데이터 적용 방법은 `week4/day23_kitti_eval/main.py` 안내 참고.
 
-| Method | Precision | Recall | F1 | Notes |
-|--------|-----------|--------|----|-------|
-| Color Only (synthetic) | 0.7821 | 0.7145 | 0.7471 | Basic color thresholding |
-| Edge + Hough (synthetic) | 0.6934 | 0.7712 | 0.7305 | Canny + Probabilistic Hough |
-| **Fused + Kalman (synthetic)** | **0.8857** | **0.8433** | **0.8642** | Pipeline + Kalman Filter fusion |
-| KITTI Benchmark (reference) | ~0.85 | ~0.80 | ~0.82 | Reported in KITTI paper (varies by sequence) |
-
-> **참고**: 위 수는 Day 23 스크립트에서 `noise_ratio=0.1`로 시뮬레이션한 합성 데이터 결과입니다. 실제 KITTI 데이터셋에 적용할 경우 수치가 달라질 수 있으며, Day 23 `evaluate()` 함수를 실제 이미지/GT 쌍에 적용하여 재측정하시기 바랍니다.
-
-## 📚 학습 로드맵 (4주 / 28일)
 
 ## 📚 학습 로드맵 (4주 / 28일)
 - Week 1: OpenCV 기초 및 이미지 처리

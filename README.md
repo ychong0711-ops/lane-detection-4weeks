@@ -58,6 +58,7 @@ Prospective Master's students in Autonomous Driving / Robotics at German univers
 | | ![day28_frame_030](week4/day28_final_demo/day28_frame_030.png) | 프레임 30 (추적 안정성 확인) |
 | | ![day28_frame_059](week4/day28_final_demo/day28_frame_059.png) | 프레임 59 (전체 흐름 확인) |
 | **평가 지표** | ![day22_confusion_matrix](week4/day22_metrics/day22_confusion_matrix.png) | Precision/Recall/F1을 측정한 혼동 행렬 |
+| **강건성 비교** | ![robustness_compare](week4/robustness_benchmark/robustness_compare.gif) | detection-only vs Kalman+gating (occlusion/outlier 시나리오) |
 
 ### 🏃 Quick Start
 ```bash
@@ -71,14 +72,31 @@ python main.py
 docker-compose up --build
 ```
 
-### 📊 Results (목표 지표)
-| Method | Precision | Recall | FPS (CPU) |
-|--------|-----------|--------|-----------|
-| Color Only | 0.72 | 0.68 | 45 |
-| Edge + Hough | 0.65 | 0.74 | 32 |
-| **Fused + Kalman** | **0.89** | **0.85** | **28** |
+### 📊 Results (Measured)
 
-> 위 수치는 프로젝트 목표 지표입니다. Day 22–23에서 실제 측정값으로 교체하세요.
+**A. Pixel-level detection (synthetic GT, `week4/day23_kitti_eval`, measured)**
+| Metric | Value |
+|---|---:|
+| Precision | 0.6972 |
+| Recall | 0.8999 |
+| F1 | 0.7857 |
+
+> Condition: synthetic lane GT with FN=10%, FP=1% noise simulation (`seed=42`, reproducible). Real KITTI/road-video evaluation requires external dataset.
+
+**B. Robustness benchmark (measured, 640x480, 120 frames/scenario)**
+| Scenario | Detection-only MAE (px) | Kalman+gating MAE (px) | P95 (det/kalman) | Detection rate | Rejected outliers |
+|---|---:|---:|---:|---:|---:|
+| clean | 14.36 | 14.43 | 28.60 / 27.32 | 100.00% | 0 |
+| noise | 25.18 | 24.13 | 54.28 / 44.28 | 100.00% | 0 |
+| shadow | 6.98 | 7.02 | 9.74 / 8.40 | 100.00% | 0 |
+| occlusion | 12.30 | 14.05 | 27.57 / 31.46 | 69.17% | 0 |
+| outliers | 21.17 | 14.28 | 85.22 / 26.68 | 100.00% | 12 |
+
+- Runtime (same script, detection+tracking loop): detection-only 213.4 FPS / Kalman+gating 238.0 FPS
+- Details: `week4/robustness_benchmark/robustness_report.md`
+- Plot: `week4/robustness_benchmark/robustness_metrics.png`
+
+**Summary:** Kalman+gating shows clear benefit on outlier spikes (MAE/P95 down, 12 outliers rejected). Under occlusion detection drops to 69.17%; Kalman provides predictive continuity, but this simple linear CV model needs tuning for longer occlusions/real roads.
 
 ### 🎓 Target Audience
 Prospective Master's students in Autonomous Driving / Robotics at German universities
@@ -120,14 +138,16 @@ python main.py
 docker-compose up --build
 ```
 
-**Ergebnisse (Zielkennzahlen):**
-| Methode | Precision | Recall | FPS (CPU) |
-|---------|-----------|--------|-----------|
-| Nur Farbe | 0.72 | 0.68 | 45 |
-| Kanten + Hough | 0.65 | 0.74 | 32 |
-| **Fused + Kalman** | **0.89** | **0.85** | **28** |
+**Ergebnisse (gemessen, synthetische Szenarien):**
+| Szenario | Det.-only MAE (px) | Kalman+gating MAE (px) | P95 (det/kalman) | Detektionsrate | Abgewiesene Ausreißer |
+|---|---:|---:|---:|---:|---:|
+| clean | 14.36 | 14.43 | 28.60 / 27.32 | 100.00% | 0 |
+| noise | 25.18 | 24.13 | 54.28 / 44.28 | 100.00% | 0 |
+| shadow | 6.98 | 7.02 | 9.74 / 8.40 | 100.00% | 0 |
+| occlusion | 12.30 | 14.05 | 27.57 / 31.46 | 69.17% | 0 |
+| outliers | 21.17 | 14.28 | 85.22 / 26.68 | 100.00% | 12 |
 
-*Die oben genannten Werte sind Projekt-Zielkennzahlen. Sie werden Day 22–23 durch tatsächliche Messwerte ersetzt.*
+*Hinweis: Gemessene Werte aus `week4/robustness_benchmark` (synthetische 640x480-Sequenzen). Keine echten KITTI/Real-World-Benchmarks.*
 
 **Zielgruppe:**
 Prospective Master's students in Autonomous Driving / Robotics at German universities
