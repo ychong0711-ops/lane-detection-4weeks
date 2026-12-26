@@ -47,6 +47,9 @@ Prospective Master's students in Autonomous Driving / Robotics at German univers
 ### 📸 실행 결과 데모
 아래는 프로젝트 실행 결과 및 4주간의 개발 과정 스크린샷입니다.
 
+**최종 통합 데모 (Day 28)**
+![lane_detection_demo](week4/day28_final_demo/demo.gif)
+
 | 카테고리 | 이미지 | 설명 |
 |----------|--------|------|
 | **차선 검출 파이프라인** | ![day13_result](week2/day13_lane_pipeline/day13_result.png) | Color-based + Canny + Hough + ROI로 검출된 차선 (초록색 라인) |
@@ -81,5 +84,54 @@ docker-compose up --build
 Prospective Master's students in Autonomous Driving / Robotics at German universities
 (TU Munich, RWTH Aachen, KIT, TU Berlin, etc.)
 
-### 📄 License
-MIT License
+### 📄 Lizenz
+MIT Lizenz
+
+---
+
+### 🇩🇪 Deutsch-Projektbeschreibung
+**Autonome Fahrt: Streckenerkennung mit OpenCV & Kalman-Filter**
+
+Dieses Projekt wurde als 4-wöchiges Intensivprogramm für deutsche Master-Zulassungen im Bereich Autonome Fahrt / Robotics entwickelt. Es kombiniert klassische Computer-Vision-Pipelines mit Kalman-Filter-Tracking.
+
+**Schlüsselmerkmale:**
+- Farbasen-basierte Erkennung (weiße & gelbe Spuren)
+- Kanten-Erkennung (Canny) + Hough-Transformation
+- Perspektivische Transformation (Vogelsicht)
+- Kalman-Filter für lane position tracking
+- Rauschen, Occlusion und Schatten standhalten
+- Quantitative Evaluation (Precision / Recall / F1)
+
+**Wochenstruktur:**
+- **Woche 1**: OpenCV Grundlagen & Bildverarbeitung (Tag 1–7)
+- **Woche 2**: Lane Detection Pipeline (Tag 8–14)
+- **Woche 3**: Kalman-Filter für zeitliche Tracking (Tag 15–21)
+- **Woche 4**: Evaluation, Docker-Verpackung und Portfolio (Tag 22–28)
+
+**Schneller Start:**
+```bash
+pip install -r requirements.txt
+cd week2/day13_lane_pipeline
+python main.py
+```
+
+**Docker:**
+```bash
+docker-compose up --build
+```
+
+**Ergebnisse (Zielkennzahlen):**
+| Methode | Precision | Recall | FPS (CPU) |
+|---------|-----------|--------|-----------|
+| Nur Farbe | 0.72 | 0.68 | 45 |
+| Kanten + Hough | 0.65 | 0.74 | 32 |
+| **Fused + Kalman** | **0.89** | **0.85** | **28** |
+
+*Die oben genannten Werte sind Projekt-Zielkennzahlen. Sie werden Day 22–23 durch tatsächliche Messwerte ersetzt.*
+
+**Zielgruppe:**
+Prospective Master's students in Autonomous Driving / Robotics at German universities
+(TU München, RWTH Aachen, KIT, TU Berlin etc.)
+
+**Lizenz:**
+MIT Lizenz
