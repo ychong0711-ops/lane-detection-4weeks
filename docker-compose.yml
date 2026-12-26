@@ -1,0 +1,9 @@
+version: "3.8"
+
+services:
+  lane-detection:
+    build: .
+    container_name: lane-detection
+    volumes:
+      - ./results:/app/results
+    command: python week2/day13_lane_pipeline/main.py
