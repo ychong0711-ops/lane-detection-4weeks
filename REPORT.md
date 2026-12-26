@@ -10,8 +10,14 @@
 2. **Tracking** (`week3`, `week4/robustness_benchmark`): constant-velocity Kalman filter on lane bottom x-position (left/right). Added **outlier gating** (reject measurement when innovation > threshold) and **predict-only hold** when detection is missing.
 3. **Evaluation**: synthetic GT pixel evaluation (`week4/day23_kitti_eval`) and robustness benchmark across scenarios (`week4/robustness_benchmark`).
 
-### Measured Results (synthetic, reproducible)
-**Pixel-level (Day 23, seed=42, FN=10%/FP=1%)**
+### Measured Results
+**Real-video smoke benchmark (Udacity `solidWhiteRight.mp4`, 960x540, 221 frames, no GT)**
+- Processing FPS (detection+tracking): **78.04**
+- Lane detection rate (L/R/both): **100% / 100% / 100%**
+- Frame-to-frame jitter (std px, lower=smoother): raw L/R **4.18 / 3.54** → Kalman L/R **1.64 / 1.42**
+- Artifact: `week4/real_video_benchmark/real_video_demo.gif`
+
+**Pixel-level (synthetic GT, Day 23, seed=42, FN=10%/FP=1%)**
 - Precision: **0.6972**
 - Recall: **0.8999**
 - F1: **0.7857**

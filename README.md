@@ -98,6 +98,18 @@ docker-compose up --build
 
 **Summary:** Kalman+gating shows clear benefit on outlier spikes (MAE/P95 down, 12 outliers rejected). Under occlusion detection drops to 69.17%; Kalman provides predictive continuity, but this simple linear CV model needs tuning for longer occlusions/real roads.
 
+**C. Real-video smoke benchmark (Udacity `solidWhiteRight.mp4`, 960x540, 221 frames, no GT)**
+| Metric | Value |
+|---|---:|
+| Processing FPS (detection+tracking) | 78.04 |
+| Lane detection rate (L/R/both) | 100% / 100% / 100% |
+| Jitter raw L/R (px, std) | 4.18 / 3.54 |
+| Jitter Kalman L/R (px, std) | 1.64 / 1.42 |
+
+- Demo: ![real_video_demo](week4/real_video_benchmark/real_video_demo.gif)
+- Report: `week4/real_video_benchmark/real_video_report.md`
+- Note: No GT labels → P/R/F1 not computed (smoke/robustness benchmark).
+
 ### 🎓 Target Audience
 Prospective Master's students in Autonomous Driving / Robotics at German universities
 (TU Munich, RWTH Aachen, KIT, TU Berlin, etc.)
