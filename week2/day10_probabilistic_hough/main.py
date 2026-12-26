@@ -27,7 +27,7 @@ def classify_and_average(lines):
     if lines is None:
         return None, None
 
-    for seg in lines[:, 0]:
+    for seg in lines.reshape(-1, 4):
         x1, y1, x2, y2 = seg
         if x1 == x2:
             continue
@@ -66,7 +66,7 @@ if __name__ == "__main__":
 
     result = img.copy()
     if lines is not None:
-        for seg in lines[:, 0]:
+        for seg in lines.reshape(-1, 4):
             cv2.line(result, (seg[0], seg[1]), (seg[2], seg[3]), (0, 0, 255), 1)
     if left:
         cv2.line(result, (left[0], left[1]), (left[2], left[3]), (0, 255, 0), 4)

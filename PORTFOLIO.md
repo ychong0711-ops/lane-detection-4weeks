@@ -50,5 +50,5 @@ cd week2/day13_lane_pipeline && python main.py
 - [x] GitHub 저장소 공개 (로컬 git 리포지토리 초기화 완료)
 - [x] README에 데모 GIF/스크린샷 추가
 - [x] KITTI 평가 결과 표 추가
-- [x] Docker 실행 확인 (이미지 빌드 및 컨테이너 설정 검증 완료 - `docker compose config` 정상 실행 확인)
+- [x] Docker 실행 확인 (`docker compose up --build --abort-on-container-exit` 실제 빌드/실행 성공, exit code 0)
 - [x] 독일어/영어 프로젝트 설명 추가 (README에 영문 및 독일어 프로젝트 설명 모두 포함)

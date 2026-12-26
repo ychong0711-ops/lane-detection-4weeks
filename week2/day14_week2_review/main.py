@@ -48,7 +48,7 @@ def detect(img):
 
     left_pts, right_pts = [], []
     if lines is not None:
-        for seg in lines[:, 0]:
+        for seg in lines.reshape(-1, 4):
             x1, y1, x2, y2 = seg
             if x1 == x2:
                 continue

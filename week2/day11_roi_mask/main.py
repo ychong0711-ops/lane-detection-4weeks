@@ -55,7 +55,7 @@ if __name__ == "__main__":
 
     result = img.copy()
     if lines is not None:
-        for seg in lines[:, 0]:
+        for seg in lines.reshape(-1, 4):
             cv2.line(result, (seg[0], seg[1]), (seg[2], seg[3]), (0, 255, 0), 2)
 
     fig, axes = plt.subplots(1, 4, figsize=(20, 5))
